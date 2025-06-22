@@ -1,0 +1,19 @@
+/**
+ * 121. Best Time to Buy and Sell Stock
+ * https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
+ *
+ * Difficulty: Easy
+ * Approach: Track min price and max profit
+ * Time: O(n) | Space: O(1)
+ */
+
+class Solution {
+    public int maxProfit(int[] prices) {
+        int min = Integer.MAX_VALUE, profit = 0;
+        for (int p : prices) {
+            min = Math.min(min, p);
+            profit = Math.max(profit, p - min);
+        }
+        return profit;
+    }
+}

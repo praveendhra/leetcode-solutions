@@ -1,0 +1,17 @@
+"""
+121. Best Time to Buy and Sell Stock
+https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
+
+Difficulty: Easy
+Approach: Track min price and max profit
+Time: O(n) | Space: O(1)
+"""
+
+class Solution:
+    def maxProfit(self, prices: list[int]) -> int:
+        min_price = float('inf')
+        max_profit = 0
+        for p in prices:
+            min_price = min(min_price, p)
+            max_profit = max(max_profit, p - min_price)
+        return max_profit
