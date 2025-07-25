@@ -1,0 +1,20 @@
+"""
+139. Word Break
+https://leetcode.com/problems/word-break/
+
+Difficulty: Medium
+Approach: DP - check all prefixes in wordDict
+Time: O(n²) | Space: O(n)
+"""
+
+class Solution:
+    def wordBreak(self, s: str, wordDict: list[str]) -> bool:
+        words = set(wordDict)
+        dp = [False] * (len(s) + 1)
+        dp[0] = True
+        for i in range(1, len(s) + 1):
+            for j in range(i):
+                if dp[j] and s[j:i] in words:
+                    dp[i] = True
+                    break
+        return dp[-1]
