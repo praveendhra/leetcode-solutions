@@ -1,0 +1,18 @@
+/**
+ * 226. Invert Binary Tree
+ * https://leetcode.com/problems/invert-binary-tree/
+ *
+ * Difficulty: Easy
+ * Approach: Recursive swap left and right
+ * Time: O(n) | Space: O(h)
+ */
+
+class Solution {
+    public TreeNode invertTree(TreeNode root) {
+        if (root == null) return null;
+        TreeNode tmp = root.left;
+        root.left = invertTree(root.right);
+        root.right = invertTree(tmp);
+        return root;
+    }
+}
